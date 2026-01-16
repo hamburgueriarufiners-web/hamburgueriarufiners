@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorteio Rufiner’s</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(255, 200, 0, 0.3);
+    }
+
+    h1 {
+      color: #ffcc00;
+    }
+
+    button {
+      background: #ffcc00;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #e6b800;
+    }
+
+    .premio {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #00ff99;
+    }
+
+    .regras {
+      margin-top: 20px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .contato {
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .contato a {
+      color: #ffcc00;
+      text-decoration: none;
+      font-weight: bold;
+      display: block;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🎉 SORTEIO RUFINER’S 🍔</h1>
+  <p>Você tem <strong>1 chance</strong> de ganhar um brinde surpresa!</p>
+
+  <button onclick="sortear()">🎡 GIRAR A ROLETA</button>
+
+  <div class="premio" id="resultado"></div>
+
+  <div class="regras">
+    Mostre esta tela no caixa<br>
+    Válido somente hoje • 1 por cliente
+  </div>
+
+  <div class="contato">
+    📲 Acompanhe a Rufiner’s:<br>
+    <a href="https://www.instagram.com/hamburgueriarufiners/" target="_blank">
+      Instagram @hamburgueriarufiners
+    </a>
+    <a href="https://wa.me/5519997810433" target="_blank">
+      WhatsApp (19) 99781-0433
+    </a>
+  </div>
+</div>
+
+<script>
+  const LIMITE = 14;
+
+  const premios = [
+    "🍟 Batata pequena grátis",
+    "🥤 Refrigerante lata grátis",
+    "🧀 Extra queijo grátis",
+    "💸 10% OFF na próxima compra",
+    "🍔 Burger grátis"
+  ];
+
+  function sortear() {
+    if (localStorage.getItem("rufiners_jogou")) {
+      document.getElementById("resultado").innerHTML =
+        "⚠️ Você já participou deste sorteio.";
+      return;
+    }
+
+    let tentativas = parseInt(localStorage.getItem("rufiners_tentativas")) || 0;
+    tentativas++;
+
+    if (tentativas >= LIMITE) {
+      const premio = premios[Math.floor(Math.random() * premios.length)];
+
+      document.getElementById("resultado").innerHTML =
+        "🎁 PARABÉNS!<br><br>" + premio;
+
+      tentativas = 0;
+    } else {
+      document.getElementById("resultado").innerHTML =
+        "❌ Não foi dessa vez 😢<br>Tente novamente em outra visita!";
+    }
+
+    localStorage.setItem("rufiners_tentativas", tentativas);
+    localStorage.setItem("rufiners_jogou", "sim");
+  }
+</script>
+
+</body>
+</html>
